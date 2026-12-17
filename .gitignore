@@ -1,0 +1,15 @@
+# Bytecode y cachés de Python
+__pycache__/
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Cachés de linters y tests
+.mypy_cache/
+
+# Archivos de entorno / IDEs / Sistema operativo
+.vscode/
+.idea/
+.DS_Store
