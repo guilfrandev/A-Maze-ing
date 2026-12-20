@@ -13,3 +13,16 @@ env/
 .vscode/
 .idea/
 .DS_Store
+
+# Builds y paquetes
+build/
+dist/
+*.egg-info/
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Bytecode, por si compilas
+*.py[cod]
