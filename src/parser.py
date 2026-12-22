@@ -53,7 +53,7 @@ def convert_parameters(parameters: dict[str, str]) -> dict[str, Any]:
         raise ValueError("Height and Width must be bigger than 0")
     if len(entry) != 2 or len(out) != 2:
         raise ValueError("Entry and Exit must have 2 coords")
-    if perfect := parameters["PERFECT"].lower() not in ("true", "false"):
+    if (perfect := parameters["PERFECT"].lower()) not in ("true", "false"):
         raise ValueError("Perfect must be True or False")
     return {
         "WIDTH": width,
@@ -61,7 +61,7 @@ def convert_parameters(parameters: dict[str, str]) -> dict[str, Any]:
         "ENTRY": entry,
         "EXIT": out,
         "OUTPUT_FILE": parameters["OUTPUT_FILE"],
-        "PERFECT": perfect
+        "PERFECT": perfect == "true"
     }
 
 
