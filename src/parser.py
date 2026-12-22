@@ -1,6 +1,7 @@
 from typing import Any
 
 
+# Read the file and return its contents as a list of strings.
 def read_file(filepath: str) -> list[str]:
     try:
         with open(filepath, "r") as file:
@@ -9,6 +10,8 @@ def read_file(filepath: str) -> list[str]:
         raise ValueError(f"Error trying read the file: {error}")
 
 
+# Parse the file lines into a dict, ignoring blank lines and
+# comments, and checking for duplicate keys.
 def clean_line(lines: list[str]) -> dict[str, str]:
     config: dict[str, str] = {}
     for line in lines:
@@ -30,6 +33,7 @@ def clean_line(lines: list[str]) -> dict[str, str]:
     return config
 
 
+# Convert parameter values to their expected data types and validate them.
 def check_parameters(parameters: dict[str, str]) -> None:
     mandatory: list[str] = ["WIDTH",
                             "HEIGHT",
@@ -42,6 +46,7 @@ def check_parameters(parameters: dict[str, str]) -> None:
             raise ValueError(f"Not found parameter: {parameter}")
 
 
+# Convert the parameters into the correct type
 def convert_parameters(parameters: dict[str, str]) -> dict[str, Any]:
     try:
         height, width = int(parameters["HEIGHT"]), int(parameters["WIDTH"])
